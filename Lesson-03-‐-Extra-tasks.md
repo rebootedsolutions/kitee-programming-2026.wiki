@@ -127,6 +127,7 @@ You are given:
 * Price (excl. tax)
 * Quantity
 * Tax rate (25.5%)
+* Shipping costs: 5€
 * Premium member status
 * Premium member discount 5%
 
@@ -142,6 +143,7 @@ Print:
 * `Tax: <number>`
 * `Total before discount: <number>`
 * `Free shipping: <true or false>`
+* `Shipping costs: <number>`
 * `Discount applied: <true or false>`
 * `Discount: <number>`
 * `Final total: <number>`
