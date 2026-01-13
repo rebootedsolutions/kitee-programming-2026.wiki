@@ -124,10 +124,11 @@ After **each step**, print:
 
 You are given:
 
-* Price
+* Price (excl. tax)
 * Quantity
-* Tax rate
+* Tax rate (25.5%)
 * Premium member status
+* Premium member discount 5%
 
 ### Task
 
@@ -137,11 +138,12 @@ Calculate all required values using the rules.
 
 Print:
 
-* `Subtotal: <number>`
+* `Subtotal (before tax): <number>`
 * `Tax: <number>`
 * `Total before discount: <number>`
 * `Free shipping: <true or false>`
 * `Discount applied: <true or false>`
+* `Discount: <number>`
 * `Final total: <number>`
 
 ### Operator hints
