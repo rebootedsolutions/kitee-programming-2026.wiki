@@ -1,142 +1,119 @@
-## Exercise 7 — Free Shipping Decision
+Here are **5 extra function exercises for Lesson 05**, using **earlier use cases** (BMI, access logic, multiples, points, checkout) but now **rewritten to require functions**. Each task is **harder than the previous**. ([[agadev.fi](https://www.agadev.fi/learn/javascript/lesson-05.html)][1])
 
-You are given:
+No code included — only instructions + expected console output + operator hints.
 
-* `total` (number)
-* `isPremium` (boolean)
+---
 
-### Rules
+## Exercise 7 — BMI as a Function
 
-* Free shipping if **total is at least 50** OR **isPremium is true**
-* Otherwise no free shipping
+### Task
+
+Create a function that takes:
+
+* `weightKg`
+* `heightM`
+
+The function must:
+
+1. Calculate BMI
+   **Formula:** `BMI = weight / (height × height)`
+2. Return the BMI number
+
+Then create a second function that takes the BMI number and returns the category text:
+
+* `"Underweight"` if BMI < 18.5
+* `"Normal"` if BMI is 18.5 to 24.9
+* `"Overweight"` if BMI ≥ 25
 
 ### Output requirements (console)
 
 Print exactly these 2 lines:
 
-* `Total: <number>`
-* `Free shipping: <true or false>`
+* `BMI: <number>`
+* `Category: <Underweight / Normal / Overweight>`
 
 ### Operator hints
 
-* `>=`
-* `||`
-* `if ()`
+* `function`
+* `return`
+* `* /`
+* `< >= &&`
 * `()`
 
 ---
 
-## Exercise 8 — Login Result With Lock Rule
+## Exercise 8 — Access Permission as a Function
 
-You are given:
+### Task
 
-* `username` (string)
-* `password` (string)
-* `failedAttempts` (number)
+Create a function `canAccess(...)` that takes 4 inputs:
 
-### Rules
+* `isLoggedIn` (boolean)
+* `isAdmin` (boolean)
+* `isPremium` (boolean)
+* `hasFreePass` (boolean)
 
-1. If `failedAttempts` is **3 or more**, print **locked** (do NOT check username/password).
-2. Otherwise, check credentials:
+Rules (same as earlier, but now inside a function):
+Access is allowed if:
 
-   * If username is `"admin"` AND password is `"1234"` → access granted
-   * Else → access denied
+* user is logged in AND (admin OR premium)
+* OR user has a free pass
 
-### Output requirements (console)
-
-Print exactly **one** of these:
-
-* `Account locked`
-* `Access granted`
-* `Access denied`
-
-### Operator hints
-
-* `>=`
-* `===`
-* `&&`
-* `if ()`
-* `else`
-* `()`
-
----
-
-## Exercise 9 — Traffic Light Using switch (with default)
-
-You are given:
-
-* `light` (string) which can be `"red"`, `"yellow"`, `"green"`, or something else.
-
-### Rules
-
-Use a **switch statement**:
-
-* `"red"` → `Stop`
-* `"yellow"` → `Slow down`
-* `"green"` → `Go`
-* Any other value → `Invalid light`
+The function must return `true` or `false`.
 
 ### Output requirements (console)
 
 Print exactly:
 
-* `Light: <value>`
-* `Action: <Stop / Slow down / Go / Invalid light>`
+* `Can access system: <true or false>`
 
 ### Operator hints
 
-* `switch ()`
-* `case`
-* `break`
-* `default`
+* `function`
+* `return`
+* `&& ||`
+* `()`
 
 ---
 
-## Exercise 10 — Ticket Price With Nested Conditions
+## Exercise 9 — Grade Evaluation as a Function
 
-You are given:
+### Task
 
-* `age` (number)
-* `isWeekend` (boolean)
-* `hasStudentCard` (boolean)
+Create a function that evaluates a student’s grade.
 
-### Rules (use nested `if` or clear logic)
+The function must take **one input**:
 
-1. Base ticket price:
+* `score` (number from 0 to 100)
 
-   * age < 5 → price = 0
-   * age 5–17 → price = 10
-   * age 18–64 → price = 20
-   * age 65+ → price = 15
-2. Student discount:
+### Rules
 
-   * If `hasStudentCard` is true AND age is between 18 and 25 (inclusive) → subtract 5 from price
-3. Weekend fee:
+The function must return a **text value** based on the score:
 
-   * If `isWeekend` is true AND price is not 0 → add 5
+* If score is **90 or higher** → `"Excellent"`
+* If score is **70–89** → `"Good"`
+* If score is **50–69** → `"Pass"`
+* If score is **below 50** → `"Fail"`
+
+If the score is **outside 0–100**, return:
+
+* `"Invalid score"`
 
 ### Output requirements (console)
 
-Print exactly these 4 lines:
+Print exactly:
 
-* `Age: <number>`
-* `Base price: <number>`
-* `Final price: <number>`
-* `Reason: <text>`
+* `Score: <number>`
+* `Result: <Excellent / Good / Pass / Fail / Invalid score>`
 
-For `Reason`, print **one** of these exact texts:
-
-* `Free ticket`
-* `Normal ticket`
-* `Student discount applied`
-* `Weekend fee applied`
-* `Student discount and weekend fee applied`
+Only **one** result must be printed.
 
 ### Operator hints
 
-* `<`
+* `function`
+* `return`
 * `>=`
-* `<=`
+* `<`
 * `&&`
 * `if ()`
 * `else if ()`
@@ -145,45 +122,77 @@ For `Reason`, print **one** of these exact texts:
 
 ---
 
-## Exercise 11 — Number Classification (Hardest)
+## Exercise 10 — Points Updates Using Functions (harder)
 
-You are given:
+### Task
 
-* `n` (number)
+You start with `points`.
 
-### Rules
+Create **separate functions** for each action:
 
-You must print:
+1. `addBonus(points, bonus)` → returns updated points
+2. `doublePoints(points)` → returns updated points
+3. `applyPenalty(points, penalty)` → returns updated points
+4. `addOne(points)` → returns updated points
+5. `halfPoints(points)` → returns updated points
+6. `removeOne(points)` → returns updated points
 
-1. Whether `n` is:
-
-   * `Negative`, `Zero`, or `Positive`
-2. Whether `n` is:
-
-   * `Even` or `Odd`
-3. A special message:
-
-   * If `n` is divisible by **3 and 5** → print `FizzBuzz`
-   * Else if divisible by **3** → print `Fizz`
-   * Else if divisible by **5** → print `Buzz`
-   * Else → print `None`
+Then apply them **in order** and print the points after each step.
 
 ### Output requirements (console)
 
-Print exactly these 4 lines:
+You must print **6 lines**, after each update:
 
-* `Number: <number>`
-* `Sign: <Negative / Zero / Positive>`
-* `Parity: <Even / Odd>`
-* `FizzBuzz: <FizzBuzz / Fizz / Buzz / None>`
+* `Points: <number>`
 
 ### Operator hints
 
-* `>`
-* `<`
-* `===`
-* `%`
-* `&&`
-* `else if ()`
-* `if ()`
+* `function`
+* `return`
+* `+ - * /`
+* (Optional) `+= -= *= /=`
+* `()`
+
+---
+
+## Exercise 11 — Checkout Calculator with Multiple Functions (hardest)
+
+### Task
+
+Build a small “checkout system” using functions. Use earlier checkout rules, but split into functions.
+
+Create these functions:
+
+1. `calculateSubtotal(price, quantity)` → returns subtotal
+   Formula: `price × quantity`
+2. `calculateTax(subtotal, taxRate)` → returns tax
+   Formula: `subtotal × taxRate`
+3. `isFreeShipping(totalBeforeDiscount, isPremiumMember)` → returns boolean
+   Rule: free shipping if `total >= 50 OR isPremiumMember`
+4. `isDiscountApplied(quantity, totalBeforeDiscount)` → returns boolean
+   Rule: discount if `quantity >= 5 AND total >= 40`
+5. `calculateFinalTotal(totalBeforeDiscount, discountApplied)` → returns final total
+   Rule: if discountApplied, subtract **10%** of totalBeforeDiscount
+
+Finally, call the functions and print the results.
+
+### Output requirements (console)
+
+Print exactly these lines:
+
+* `Subtotal: <number>`
+* `Tax: <number>`
+* `Total before discount: <number>`
+* `Free shipping: <true or false>`
+* `Discount applied: <true or false>`
+* `Final total: <number>`
+
+### Operator hints
+
+* `function`
+* `return`
+* `* + - /`
+* `>=`
+* `&& ||`
+* `if ()` (or ternary `? :`)
 * `()`
