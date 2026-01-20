@@ -1,6 +1,6 @@
 # JavaScript Objects - Practice Tasks
 
-These 10 tasks will help you practice working with objects in JavaScript. Each task builds on what you learned before. Run all code in your browser's console (press F12 to open it).
+These 10 tasks will help you practice working with objects in JavaScript. Each task builds on what you learned before. Run all code in your console.
 
 ---
 
