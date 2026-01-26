@@ -1,4 +1,4 @@
-# JavaScript Fundamentals - Practice Test
+# JavaScript Fundamentals - Practice
 
 **Purpose:** Practice questions to prepare for the JavaScript Fundamentals Assessment (Lessons 1-10).
 
