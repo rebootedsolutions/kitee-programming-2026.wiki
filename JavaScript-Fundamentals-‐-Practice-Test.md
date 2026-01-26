@@ -39,10 +39,11 @@ Think about how JavaScript handles + vs * with strings and numbers.
 
 **B:** `doubled` = 200 (number). The `*` operator only works with numbers, so JavaScript coerces "100" to 100.
 
-**C:** Convert the string to a number first:
-- `let finalScore = Number(score) + bonus;`
-- `let finalScore = parseInt(score) + bonus;`
-- `let finalScore = +score + bonus;`
+**C:** Fix the root cause - `score` should be a number, not a string. Remove the quotes:
+```javascript
+let score = 100;  // not "100"
+```
+The problem isn't in how we calculate `finalScore` - the problem is that `score` was defined incorrectly in the first place.
 
 </details>
 
